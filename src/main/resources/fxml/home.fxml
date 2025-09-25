@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<ScrollPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hayvanbarinagi.ui.HomeController">
+   <VBox spacing="20.0" styleClass="home-container">
+      <padding>
+         <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+      </padding>
+      
+      <!-- Başlık -->
+      <VBox alignment="CENTER" spacing="10.0" styleClass="welcome-section">
+         <Label styleClass="page-title" text="🏠 Ana Sayfa" />
+         <Label styleClass="page-subtitle" text="Hayvan Barınağı Yönetim Sistemi'ne Hoş Geldiniz" />
+      </VBox>
+      
+      <!-- İstatistik Kartları -->
+      <GridPane hgap="20.0" vgap="20.0" styleClass="stats-grid">
+         <columnConstraints>
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+            <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+         </columnConstraints>
+         
+         <!-- Toplam Hayvan -->
+         <VBox alignment="CENTER" spacing="10.0" styleClass="stat-card, stat-card-blue" GridPane.columnIndex="0">
+            <padding>
+               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label styleClass="stat-icon" text="🐾" />
+            <Label fx:id="totalAnimalsLabel" styleClass="stat-number" text="0" />
+            <Label styleClass="stat-title" text="Toplam Hayvan" />
+         </VBox>
+         
+         <!-- Sahiplendirilebilir -->
+         <VBox alignment="CENTER" spacing="10.0" styleClass="stat-card, stat-card-green" GridPane.columnIndex="1">
+            <padding>
+               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label styleClass="stat-icon" text="🏠" />
+            <Label fx:id="availableAnimalsLabel" styleClass="stat-number" text="0" />
+            <Label styleClass="stat-title" text="Sahiplendirilebilir" />
+         </VBox>
+         
+         <!-- Sahiplendirilmiş -->
+         <VBox alignment="CENTER" spacing="10.0" styleClass="stat-card, stat-card-orange" GridPane.columnIndex="2">
+            <padding>
+               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label styleClass="stat-icon" text="❤️" />
+            <Label fx:id="adoptedAnimalsLabel" styleClass="stat-number" text="0" />
+            <Label styleClass="stat-title" text="Sahiplendirilmiş" />
+         </VBox>
+         
+         <!-- Bekleyen Başvurular -->
+         <VBox alignment="CENTER" spacing="10.0" styleClass="stat-card, stat-card-red" GridPane.columnIndex="3">
+            <padding>
+               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            <Label styleClass="stat-icon" text="⏳" />
+            <Label fx:id="pendingApplicationsLabel" styleClass="stat-number" text="0" />
+            <Label styleClass="stat-title" text="Bekleyen Başvuru" />
+         </VBox>
+      </GridPane>
+      
+      <!-- Grafikler ve Listeler -->
+      <HBox spacing="20.0" styleClass="charts-section">
+         <!-- Sol Taraf - Grafik -->
+         <VBox spacing="15.0" styleClass="chart-container" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="📊 Hayvan Türü Dağılımı" />
+            <PieChart fx:id="animalTypeChart" prefHeight="300.0" styleClass="pie-chart" />
+         </VBox>
+         
+         <!-- Sağ Taraf - Son Aktiviteler -->
+         <VBox spacing="15.0" styleClass="activity-container" HBox.hgrow="ALWAYS">
+            <Label styleClass="section-title" text="📋 Son Aktiviteler" />
+            <ListView fx:id="recentActivitiesListView" prefHeight="300.0" styleClass="activity-list" />
+         </VBox>
+      </HBox>
+      
+      <!-- Hızlı Erişim Butonları -->
+      <VBox spacing="15.0" styleClass="quick-actions-section">
+         <Label styleClass="section-title" text="⚡ Hızlı İşlemler" />
+         <HBox spacing="15.0" alignment="CENTER">
+            <Button onAction="#addNewAnimal" styleClass="quick-action-btn, btn-primary" text="🐕 Yeni Hayvan Ekle" />
+            <Button onAction="#viewAdoptionRequests" styleClass="quick-action-btn, btn-success" text="📝 Sahiplendirme Başvuruları" />
+            <Button onAction="#addVolunteer" styleClass="quick-action-btn, btn-info" text="👥 Gönüllü Ekle" />
+            <Button onAction="#generateReport" styleClass="quick-action-btn, btn-warning" text="📊 Rapor Oluştur" />
+         </HBox>
+      </VBox>
+      
+      <!-- Son Eklenen Hayvanlar -->
+      <VBox spacing="15.0" styleClass="recent-animals-section">
+         <Label styleClass="section-title" text="🆕 Son Eklenen Hayvanlar" />
+         <TableView fx:id="recentAnimalsTable" prefHeight="200.0" styleClass="data-table">
+            <columns>
+               <TableColumn fx:id="nameColumn" prefWidth="120.0" text="Ad" />
+               <TableColumn fx:id="typeColumn" prefWidth="100.0" text="Tür" />
+               <TableColumn fx:id="breedColumn" prefWidth="120.0" text="Cins" />
+               <TableColumn fx:id="ageColumn" prefWidth="60.0" text="Yaş" />
+               <TableColumn fx:id="genderColumn" prefWidth="80.0" text="Cinsiyet" />
+               <TableColumn fx:id="arrivalDateColumn" prefWidth="120.0" text="Geliş Tarihi" />
+               <TableColumn fx:id="statusColumn" prefWidth="100.0" text="Durum" />
+            </columns>
+         </TableView>
+      </VBox>
+   </VBox>
+</ScrollPane>

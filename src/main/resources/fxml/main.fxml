@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hayvanbarinagi.ui.MainController">
+   <top>
+      <VBox styleClass="header">
+         <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="top-bar">
+            <padding>
+               <Insets bottom="10.0" left="20.0" right="20.0" top="10.0" />
+            </padding>
+            <Label styleClass="app-title" text="🐾 Hayvan Barınağı Yönetim Sistemi" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Label fx:id="dateTimeLabel" styleClass="datetime-label" />
+         </HBox>
+         <MenuBar styleClass="menu-bar">
+            <Menu text="Dosya">
+               <MenuItem onAction="#exportData" text="Verileri Dışa Aktar" />
+               <SeparatorMenuItem />
+               <MenuItem onAction="#exitApplication" text="Çıkış" />
+            </Menu>
+            <Menu text="Görünüm">
+               <MenuItem onAction="#showDashboard" text="Ana Sayfa" />
+               <MenuItem onAction="#refreshData" text="Verileri Yenile" />
+            </Menu>
+            <Menu text="Yardım">
+               <MenuItem onAction="#showAbout" text="Hakkında" />
+               <MenuItem onAction="#showHelp" text="Kullanım Kılavuzu" />
+            </Menu>
+         </MenuBar>
+      </VBox>
+   </top>
+   <left>
+      <VBox prefWidth="250.0" styleClass="sidebar">
+         <padding>
+            <Insets bottom="10.0" left="10.0" right="10.0" top="10.0" />
+         </padding>
+         <Label styleClass="sidebar-title" text="Menü" />
+         <Separator />
+         <VBox spacing="5.0" styleClass="menu-section">
+            <Label styleClass="menu-category" text="ANA MENÜ" />
+            <Button fx:id="homeBtn" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" onAction="#showHome" styleClass="menu-button" text="🏠 Ana Sayfa" />
+         </VBox>
+         <VBox spacing="5.0" styleClass="menu-section">
+            <Label styleClass="menu-category" text="HAYVAN YÖNETİMİ" />
+            <Button fx:id="animalsBtn" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" onAction="#showAnimals" styleClass="menu-button" text="🐕 Hayvanlar" />
+            <Button fx:id="animalLoversBtn" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" onAction="#showAnimalLovers" styleClass="menu-button" text="❤️ Hayvan Severler" />
+         </VBox>
+         <VBox spacing="5.0" styleClass="menu-section">
+            <Label styleClass="menu-category" text="PERSONEL YÖNETİMİ" />
+            <Button fx:id="employeesBtn" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" onAction="#showEmployees" styleClass="menu-button" text="👥 Çalışanlar" />
+            <Button fx:id="vetsBtn" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" onAction="#showVets" styleClass="menu-button" text="🩺 Veterinerler" />
+         </VBox>
+         <VBox spacing="5.0" styleClass="menu-section">
+            <Label styleClass="menu-category" text="YÖNETİM" />
+            <Button fx:id="managerBtn" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" onAction="#showManager" styleClass="menu-button" text="⚙️ Yönetici Paneli" />
+            <Button fx:id="sheltersBtn" alignment="BASELINE_LEFT" maxWidth="1.7976931348623157E308" onAction="#showShelters" styleClass="menu-button" text="🏢 Barınaklar" />
+         </VBox>
+         <Region VBox.vgrow="ALWAYS" />
+         <VBox spacing="10.0" styleClass="sidebar-footer">
+            <Separator />
+            <Label styleClass="footer-text" text="Versiyon 1.0.0" />
+            <Label styleClass="footer-text" text="© 2024 Hayvan Barınağı" />
+         </VBox>
+      </VBox>
+   </left>
+   <center>
+      <StackPane fx:id="contentArea" styleClass="content-area">
+         <padding>
+            <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+         </padding>
+      </StackPane>
+   </center>
+   <bottom>
+      <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="status-bar">
+         <padding>
+            <Insets bottom="5.0" left="20.0" right="20.0" top="5.0" />
+         </padding>
+         <Label fx:id="statusLabel" text="Hazır" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Label fx:id="connectionStatusLabel" text="Veritabanı: Bağlı" />
+      </HBox>
+   </bottom>
+</BorderPane>

@@ -1,0 +1,8 @@
+target/
+*.db
+*.log
+.idea/
+*.iml
+.vscode/settings.json
+javafx-sdk.zip
+hayvan_barinagi.db

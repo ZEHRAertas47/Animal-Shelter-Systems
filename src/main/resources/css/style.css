@@ -1,0 +1,550 @@
+/* Ana Renkler */
+:root {
+    -fx-primary-color: #2196F3;
+    -fx-primary-dark: #1976D2;
+    -fx-secondary-color: #FF9800;
+    -fx-success-color: #4CAF50;
+    -fx-warning-color: #FF9800;
+    -fx-danger-color: #F44336;
+    -fx-info-color: #2196F3;
+    -fx-light-color: #F5F5F5;
+    -fx-dark-color: #333333;
+    -fx-text-color: #212121;
+    -fx-border-color: #E0E0E0;
+}
+
+/* Genel Stil */
+.root {
+    -fx-font-family: "Segoe UI", Arial, sans-serif;
+    -fx-font-size: 14px;
+    -fx-background-color: #FAFAFA;
+}
+
+/* Header Stilleri */
+.header {
+    -fx-background-color: linear-gradient(to bottom, #2196F3, #1976D2);
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 2);
+}
+
+.top-bar {
+    -fx-background-color: transparent;
+}
+
+.app-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+}
+
+.datetime-label {
+    -fx-text-fill: white;
+    -fx-font-size: 12px;
+}
+
+.menu-bar {
+    -fx-background-color: rgba(255,255,255,0.1);
+}
+
+.menu-bar .menu {
+    -fx-text-fill: white;
+}
+
+.menu-bar .menu:hover {
+    -fx-background-color: rgba(255,255,255,0.2);
+}
+
+/* Sidebar Stilleri */
+.sidebar {
+    -fx-background-color: #263238;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 3, 0, 2, 0);
+}
+
+.sidebar-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: white;
+    -fx-padding: 10 0 10 0;
+}
+
+.menu-section {
+    -fx-padding: 15 0 0 0;
+}
+
+.menu-category {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #90A4AE;
+    -fx-padding: 0 0 8 0;
+}
+
+.menu-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: #ECEFF1;
+    -fx-font-size: 14px;
+    -fx-padding: 12 15;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+}
+
+.menu-button:hover {
+    -fx-background-color: rgba(255,255,255,0.1);
+    -fx-text-fill: white;
+}
+
+.menu-button:pressed {
+    -fx-background-color: rgba(255,255,255,0.2);
+}
+
+.menu-button.selected {
+    -fx-background-color: #2196F3;
+    -fx-text-fill: white;
+}
+
+.sidebar-footer {
+    -fx-padding: 20 0 0 0;
+}
+
+.footer-text {
+    -fx-text-fill: #78909C;
+    -fx-font-size: 11px;
+}
+
+/* Content Area */
+.content-area {
+    -fx-background-color: #FAFAFA;
+}
+
+/* Status Bar */
+.status-bar {
+    -fx-background-color: #EEEEEE;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* Page Stilleri */
+.page-title {
+    -fx-font-size: 28px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #1976D2;
+}
+
+.page-subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #666666;
+}
+
+.section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+/* Buton Stilleri */
+.btn-primary {
+    -fx-background-color: #2196F3;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(33,150,243,0.3), 3, 0, 0, 2);
+}
+
+.btn-primary:hover {
+    -fx-background-color: #1976D2;
+    -fx-effect: dropshadow(three-pass-box, rgba(33,150,243,0.4), 5, 0, 0, 3);
+}
+
+.btn-secondary {
+    -fx-background-color: #757575;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-secondary:hover {
+    -fx-background-color: #616161;
+}
+
+.btn-success {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-success:hover {
+    -fx-background-color: #388E3C;
+}
+
+.btn-warning {
+    -fx-background-color: #FF9800;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-warning:hover {
+    -fx-background-color: #F57C00;
+}
+
+.btn-danger {
+    -fx-background-color: #F44336;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-danger:hover {
+    -fx-background-color: #D32F2F;
+}
+
+.btn-info {
+    -fx-background-color: #2196F3;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-background-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-info:hover {
+    -fx-background-color: #1976D2;
+}
+
+.btn-outline {
+    -fx-background-color: transparent;
+    -fx-text-fill: #2196F3;
+    -fx-border-color: #2196F3;
+    -fx-border-width: 2;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18;
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-cursor: hand;
+}
+
+.btn-outline:hover {
+    -fx-background-color: #2196F3;
+    -fx-text-fill: white;
+}
+
+/* İstatistik Kartları */
+.stats-grid {
+    -fx-padding: 20 0;
+}
+
+.stat-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 8, 0, 0, 2);
+    -fx-cursor: hand;
+}
+
+.stat-card:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.15), 12, 0, 0, 4);
+    -fx-scale-y: 1.02;
+    -fx-scale-x: 1.02;
+}
+
+.stat-card-blue {
+    -fx-border-color: #2196F3;
+    -fx-border-width: 0 0 4 0;
+}
+
+.stat-card-green {
+    -fx-border-color: #4CAF50;
+    -fx-border-width: 0 0 4 0;
+}
+
+.stat-card-orange {
+    -fx-border-color: #FF9800;
+    -fx-border-width: 0 0 4 0;
+}
+
+.stat-card-red {
+    -fx-border-color: #F44336;
+    -fx-border-width: 0 0 4 0;
+}
+
+.stat-icon {
+    -fx-font-size: 36px;
+}
+
+.stat-number {
+    -fx-font-size: 32px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.stat-title {
+    -fx-font-size: 14px;
+    -fx-text-fill: #666666;
+    -fx-font-weight: bold;
+}
+
+/* Tablo Stilleri */
+.data-table {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.data-table .column-header {
+    -fx-background-color: #F5F5F5;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 0 0 2 0;
+}
+
+.data-table .table-row-cell {
+    -fx-border-color: #F0F0F0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.data-table .table-row-cell:selected {
+    -fx-background-color: #E3F2FD;
+    -fx-text-fill: #1976D2;
+}
+
+.data-table .table-row-cell:hover {
+    -fx-background-color: #F5F5F5;
+}
+
+/* Arama Çubuğu */
+.search-bar {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 15;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 3, 0, 0, 1);
+}
+
+/* Form Stilleri */
+.text-field, .text-area, .combo-box, .date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1;
+    -fx-border-radius: 4;
+    -fx-background-radius: 4;
+    -fx-padding: 8;
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused, .date-picker:focused {
+    -fx-border-color: #2196F3;
+    -fx-border-width: 2;
+}
+
+/* Tab Stilleri */
+.main-tabs .tab-pane .tab-header-area .tab-header-background {
+    -fx-background-color: #F5F5F5;
+}
+
+.main-tabs .tab {
+    -fx-background-color: #E0E0E0;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 10 20;
+}
+
+.main-tabs .tab:selected {
+    -fx-background-color: white;
+    -fx-border-color: #2196F3;
+    -fx-border-width: 0 0 3 0;
+}
+
+.main-tabs .tab-pane .tab-content-area {
+    -fx-background-color: white;
+    -fx-background-radius: 0 8 8 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+/* Grafik Stilleri */
+.chart-container {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.pie-chart, .line-chart, .bar-chart {
+    -fx-background-color: transparent;
+}
+
+/* Liste Stilleri */
+.activity-list {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 3, 0, 0, 1);
+}
+
+.activity-list .list-cell {
+    -fx-padding: 10;
+    -fx-border-color: #F0F0F0;
+    -fx-border-width: 0 0 1 0;
+}
+
+.activity-list .list-cell:selected {
+    -fx-background-color: #E3F2FD;
+}
+
+/* Hızlı İşlem Butonları */
+.quick-action-btn {
+    -fx-font-size: 16px;
+    -fx-padding: 15 25;
+    -fx-background-radius: 8;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 3, 0, 0, 2);
+}
+
+.quick-action-btn:hover {
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.2), 5, 0, 0, 3);
+    -fx-scale-y: 1.05;
+    -fx-scale-x: 1.05;
+}
+
+/* Bilgi Etiketleri */
+.info-label {
+    -fx-text-fill: #666666;
+    -fx-font-size: 12px;
+}
+
+.selection-info {
+    -fx-text-fill: #2196F3;
+    -fx-font-weight: bold;
+}
+
+/* Özel Bölümler */
+.welcome-section {
+    -fx-background-color: linear-gradient(to bottom, #E3F2FD, #BBDEFB);
+    -fx-background-radius: 12;
+    -fx-padding: 30;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.page-header {
+    -fx-padding: 0 0 20 0;
+}
+
+.table-footer {
+    -fx-background-color: #F8F9FA;
+    -fx-padding: 15;
+    -fx-background-radius: 0 0 8 8;
+    -fx-border-color: #E0E0E0;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* Sistem Ayarları */
+.settings-section {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.system-info-section {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.logs-section {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 20;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.logs-area {
+    -fx-background-color: #263238;
+    -fx-text-fill: #4CAF50;
+    -fx-font-family: "Consolas", "Monaco", monospace;
+    -fx-font-size: 12px;
+    -fx-background-radius: 4;
+}
+
+/* Harita Placeholder */
+.map-placeholder {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-padding: 50;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.1), 5, 0, 0, 2);
+}
+
+.map-icon {
+    -fx-font-size: 64px;
+    -fx-text-fill: #BDBDBD;
+}
+
+.map-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333333;
+}
+
+.map-subtitle {
+    -fx-font-size: 14px;
+    -fx-text-fill: #666666;
+}
+
+/* Animasyonlar */
+@keyframes fadeIn {
+    from { -fx-opacity: 0; }
+    to { -fx-opacity: 1; }
+}
+
+.fade-in {
+    -fx-animation: fadeIn 0.3s ease-in;
+}
+
+/* Responsive Tasarım */
+@media (max-width: 1200px) {
+    .stats-grid {
+        -fx-hgap: 10;
+        -fx-vgap: 10;
+    }
+    
+    .stat-card {
+        -fx-padding: 15;
+    }
+    
+    .stat-number {
+        -fx-font-size: 24px;
+    }
+}
+
+/* Scroll Bar Stilleri */
+.scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .track {
+    -fx-background-color: #F5F5F5;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #BDBDBD;
+    -fx-background-radius: 4;
+}
+
+.scroll-bar .thumb:hover {
+    -fx-background-color: #9E9E9E;
+}
+
+/* Tooltip Stilleri */
+.tooltip {
+    -fx-background-color: #263238;
+    -fx-text-fill: white;
+    -fx-background-radius: 4;
+    -fx-font-size: 12px;
+    -fx-padding: 5 10;
+}

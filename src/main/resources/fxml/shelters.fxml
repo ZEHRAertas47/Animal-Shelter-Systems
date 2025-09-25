@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import java.lang.String?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hayvanbarinagi.ui.SheltersController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   
+   <!-- Başlık -->
+   <VBox spacing="20.0" styleClass="page-header">
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <Label styleClass="page-title" text="🏢 Barınak Yönetimi" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Button onAction="#addShelter" styleClass="btn-primary" text="➕ Yeni Barınak Ekle" />
+      </HBox>
+      
+      <!-- Arama ve Filtreler -->
+      <HBox spacing="15.0" alignment="CENTER_LEFT" styleClass="search-bar">
+         <Label text="🔍 Arama:" />
+         <TextField fx:id="searchField" promptText="Barınak adı, şehir..." prefWidth="250.0" />
+         <Button onAction="#searchShelters" styleClass="btn-secondary" text="Ara" />
+         <Separator orientation="VERTICAL" />
+         <Label text="Şehir:" />
+         <ComboBox fx:id="cityFilterCombo" prefWidth="120.0" promptText="Tümü" />
+         <Label text="Durum:" />
+         <ComboBox fx:id="statusFilterCombo" prefWidth="120.0" promptText="Tümü">
+            <items>
+               <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Tümü" />
+                  <String fx:value="Aktif" />
+                  <String fx:value="Pasif" />
+                  <String fx:value="Bakımda" />
+               </FXCollections>
+            </items>
+         </ComboBox>
+         <Button onAction="#clearFilters" styleClass="btn-outline" text="Temizle" />
+      </HBox>
+   </VBox>
+   
+   <!-- Tab Pane -->
+   <TabPane VBox.vgrow="ALWAYS" styleClass="main-tabs">
+      <!-- Barınaklar -->
+      <Tab text="🏢 Barınaklar" closable="false">
+         <VBox spacing="15.0">
+            <padding>
+               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <Label fx:id="shelterCountLabel" styleClass="info-label" text="Toplam: 0 barınak" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Button onAction="#exportShelters" styleClass="btn-outline" text="📊 Dışa Aktar" />
+               <Button onAction="#refreshTable" styleClass="btn-outline" text="🔄 Yenile" />
+            </HBox>
+            
+            <TableView fx:id="sheltersTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="idColumn" prefWidth="50.0" text="ID" />
+                  <TableColumn fx:id="nameColumn" prefWidth="200.0" text="Barınak Adı" />
+                  <TableColumn fx:id="cityColumn" prefWidth="100.0" text="Şehir" />
+                  <TableColumn fx:id="districtColumn" prefWidth="100.0" text="İlçe" />
+                  <TableColumn fx:id="capacityColumn" prefWidth="80.0" text="Kapasite" />
+                  <TableColumn fx:id="currentAnimalsColumn" prefWidth="100.0" text="Mevcut Hayvan" />
+                  <TableColumn fx:id="occupancyRateColumn" prefWidth="100.0" text="Doluluk Oranı" />
+                  <TableColumn fx:id="phoneColumn" prefWidth="120.0" text="Telefon" />
+                  <TableColumn fx:id="statusColumn" prefWidth="80.0" text="Durum" />
+                  <TableColumn fx:id="actionsColumn" prefWidth="150.0" text="İşlemler" />
+               </columns>
+               <contextMenu>
+                  <ContextMenu>
+                     <items>
+                        <MenuItem onAction="#viewShelterDetails" text="Detayları Görüntüle" />
+                        <MenuItem onAction="#editShelter" text="Düzenle" />
+                        <SeparatorMenuItem />
+                        <MenuItem onAction="#viewShelterAnimals" text="Hayvanları Görüntüle" />
+                        <MenuItem onAction="#transferAnimal" text="Hayvan Transfer Et" />
+                        <SeparatorMenuItem />
+                        <MenuItem onAction="#deleteShelter" text="Sil" />
+                     </items>
+                  </ContextMenu>
+               </contextMenu>
+            </TableView>
+            
+            <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="table-footer">
+               <Label fx:id="selectedShelterLabel" styleClass="selection-info" text="Seçili barınak yok" />
+               <Region HBox.hgrow="ALWAYS" />
+               <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                  <Button onAction="#viewShelterDetails" styleClass="btn-info" text="👁️ Detay" />
+                  <Button onAction="#editShelter" styleClass="btn-warning" text="✏️ Düzenle" />
+                  <Button onAction="#viewShelterAnimals" styleClass="btn-success" text="🐾 Hayvanlar" />
+                  <Button onAction="#deleteShelter" styleClass="btn-danger" text="🗑️ Sil" />
+               </HBox>
+            </HBox>
+         </VBox>
+      </Tab>
+      
+      <!-- Kapasite Yönetimi -->
+      <Tab text="📊 Kapasite Yönetimi" closable="false">
+         <VBox spacing="20.0">
+            <padding>
+               <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+            </padding>
+            
+            <!-- Özet Kartlar -->
+            <GridPane hgap="20.0" vgap="20.0" styleClass="stats-grid">
+               <columnConstraints>
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                  <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+               </columnConstraints>
+               
+               <VBox alignment="CENTER" spacing="10.0" styleClass="stat-card, stat-card-blue" GridPane.columnIndex="0">
+                  <padding>
+                     <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                  </padding>
+                  <Label styleClass="stat-icon" text="🏢" />
+                  <Label fx:id="totalSheltersLabel" styleClass="stat-number" text="0" />
+                  <Label styleClass="stat-title" text="Toplam Barınak" />
+               </VBox>
+               
+               <VBox alignment="CENTER" spacing="10.0" styleClass="stat-card, stat-card-green" GridPane.columnIndex="1">
+                  <padding>
+                     <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                  </padding>
+                  <Label styleClass="stat-icon" text="📊" />
+                  <Label fx:id="totalCapacityLabel" styleClass="stat-number" text="0" />
+                  <Label styleClass="stat-title" text="Toplam Kapasite" />
+               </VBox>
+               
+               <VBox alignment="CENTER" spacing="10.0" styleClass="stat-card, stat-card-orange" GridPane.columnIndex="2">
+                  <padding>
+                     <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                  </padding>
+                  <Label styleClass="stat-icon" text="🐾" />
+                  <Label fx:id="totalOccupiedLabel" styleClass="stat-number" text="0" />
+                  <Label styleClass="stat-title" text="Dolu Kapasite" />
+               </VBox>
+               
+               <VBox alignment="CENTER" spacing="10.0" styleClass="stat-card, stat-card-red" GridPane.columnIndex="3">
+                  <padding>
+                     <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                  </padding>
+                  <Label styleClass="stat-icon" text="⚠️" />
+                  <Label fx:id="averageOccupancyLabel" styleClass="stat-number" text="0%" />
+                  <Label styleClass="stat-title" text="Ortalama Doluluk" />
+               </VBox>
+            </GridPane>
+            
+            <!-- Kapasite Detayları -->
+            <VBox spacing="15.0" styleClass="capacity-details" VBox.vgrow="ALWAYS">
+               <Label styleClass="section-title" text="📊 Barınak Kapasite Detayları" />
+               <TableView fx:id="capacityTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+                  <columns>
+                     <TableColumn fx:id="capacityNameColumn" prefWidth="200.0" text="Barınak Adı" />
+                     <TableColumn fx:id="capacityLocationColumn" prefWidth="150.0" text="Konum" />
+                     <TableColumn fx:id="maxCapacityColumn" prefWidth="100.0" text="Max Kapasite" />
+                     <TableColumn fx:id="currentCapacityColumn" prefWidth="100.0" text="Mevcut" />
+                     <TableColumn fx:id="availableSpaceColumn" prefWidth="100.0" text="Boş Yer" />
+                     <TableColumn fx:id="occupancyPercentColumn" prefWidth="100.0" text="Doluluk %" />
+                     <TableColumn fx:id="statusIndicatorColumn" prefWidth="100.0" text="Durum" />
+                  </columns>
+               </TableView>
+            </VBox>
+         </VBox>
+      </Tab>
+      
+      <!-- Transfer İşlemleri -->
+      <Tab text="🚚 Transfer İşlemleri" closable="false">
+         <VBox spacing="15.0">
+            <padding>
+               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+               <Label styleClass="section-title" text="🚚 Hayvan Transfer İşlemleri" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Button onAction="#newTransfer" styleClass="btn-primary" text="➕ Yeni Transfer" />
+            </HBox>
+            
+            <TableView fx:id="transfersTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="transferIdColumn" prefWidth="50.0" text="ID" />
+                  <TableColumn fx:id="transferDateColumn" prefWidth="120.0" text="Transfer Tarihi" />
+                  <TableColumn fx:id="animalNameColumn" prefWidth="120.0" text="Hayvan" />
+                  <TableColumn fx:id="fromShelterColumn" prefWidth="150.0" text="Kaynak Barınak" />
+                  <TableColumn fx:id="toShelterColumn" prefWidth="150.0" text="Hedef Barınak" />
+                  <TableColumn fx:id="reasonColumn" prefWidth="200.0" text="Transfer Nedeni" />
+                  <TableColumn fx:id="transferStatusColumn" prefWidth="100.0" text="Durum" />
+                  <TableColumn fx:id="transferActionsColumn" prefWidth="120.0" text="İşlemler" />
+               </columns>
+            </TableView>
+         </VBox>
+      </Tab>
+      
+      <!-- Barınak Haritası -->
+      <Tab text="🗺️ Barınak Haritası" closable="false">
+         <VBox spacing="15.0">
+            <padding>
+               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+               <Label styleClass="section-title" text="🗺️ Barınak Konumları" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Button onAction="#refreshMap" styleClass="btn-outline" text="🔄 Haritayı Yenile" />
+            </HBox>
+            
+            <!-- Harita Placeholder -->
+            <VBox alignment="CENTER" spacing="20.0" styleClass="map-placeholder" VBox.vgrow="ALWAYS">
+               <Label styleClass="map-icon" text="🗺️" />
+               <Label styleClass="map-title" text="Barınak Konumları Haritası" />
+               <Label styleClass="map-subtitle" text="Bu bölümde barınakların harita üzerindeki konumları gösterilecektir." />
+               <Button onAction="#loadMap" styleClass="btn-primary" text="🗺️ Haritayı Yükle" />
+            </VBox>
+            
+            <!-- Konum Listesi -->
+            <VBox spacing="10.0" styleClass="location-list">
+               <Label styleClass="section-title" text="📍 Barınak Konumları" />
+               <ListView fx:id="locationListView" prefHeight="200.0" styleClass="location-list-view" />
+            </VBox>
+         </VBox>
+      </Tab>
+   </TabPane>
+</VBox>

@@ -1,0 +1,257 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import java.lang.String?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hayvanbarinagi.ui.VetsController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   
+   <!-- Başlık -->
+   <VBox spacing="20.0" styleClass="page-header">
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <Label styleClass="page-title" text="🩺 Veteriner Yönetimi" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Button onAction="#addVet" styleClass="btn-primary" text="➕ Yeni Veteriner Ekle" />
+      </HBox>
+      
+      <!-- Arama ve Filtreler -->
+      <HBox spacing="15.0" alignment="CENTER_LEFT" styleClass="search-bar">
+         <Label text="🔍 Arama:" />
+         <TextField fx:id="searchField" promptText="Ad, soyad, uzmanlık..." prefWidth="250.0" />
+         <Button onAction="#searchVets" styleClass="btn-secondary" text="Ara" />
+         <Separator orientation="VERTICAL" />
+         <Label text="Uzmanlık:" />
+         <ComboBox fx:id="specialtyFilterCombo" prefWidth="150.0" promptText="Tümü">
+            <items>
+               <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Tümü" />
+                  <String fx:value="Genel Veteriner" />
+                  <String fx:value="Cerrahi" />
+                  <String fx:value="İç Hastalıklar" />
+                  <String fx:value="Ortopedi" />
+                  <String fx:value="Dermatoloji" />
+                  <String fx:value="Kardiyoloji" />
+               </FXCollections>
+            </items>
+         </ComboBox>
+         <Label text="Durum:" />
+         <ComboBox fx:id="statusFilterCombo" prefWidth="120.0" promptText="Tümü">
+            <items>
+               <FXCollections fx:factory="observableArrayList">
+                  <String fx:value="Tümü" />
+                  <String fx:value="Aktif" />
+                  <String fx:value="Pasif" />
+                  <String fx:value="İzinli" />
+               </FXCollections>
+            </items>
+         </ComboBox>
+         <Button onAction="#clearFilters" styleClass="btn-outline" text="Temizle" />
+      </HBox>
+   </VBox>
+   
+   <!-- Tab Pane -->
+   <TabPane VBox.vgrow="ALWAYS" styleClass="main-tabs">
+      <!-- Veterinerler -->
+      <Tab text="🩺 Veterinerler" closable="false">
+         <VBox spacing="15.0">
+            <padding>
+               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="10.0">
+               <Label fx:id="vetCountLabel" styleClass="info-label" text="Toplam: 0 veteriner" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Button onAction="#exportVets" styleClass="btn-outline" text="📊 Dışa Aktar" />
+               <Button onAction="#refreshTable" styleClass="btn-outline" text="🔄 Yenile" />
+            </HBox>
+            
+            <TableView fx:id="vetsTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="idColumn" prefWidth="50.0" text="ID" />
+                  <TableColumn fx:id="nameColumn" prefWidth="120.0" text="Ad" />
+                  <TableColumn fx:id="surnameColumn" prefWidth="120.0" text="Soyad" />
+                  <TableColumn fx:id="specialtyColumn" prefWidth="150.0" text="Uzmanlık Alanı" />
+                  <TableColumn fx:id="licenseColumn" prefWidth="120.0" text="Lisans No" />
+                  <TableColumn fx:id="phoneColumn" prefWidth="120.0" text="Telefon" />
+                  <TableColumn fx:id="emailColumn" prefWidth="180.0" text="E-posta" />
+                  <TableColumn fx:id="experienceColumn" prefWidth="100.0" text="Deneyim (Yıl)" />
+                  <TableColumn fx:id="statusColumn" prefWidth="80.0" text="Durum" />
+                  <TableColumn fx:id="actionsColumn" prefWidth="150.0" text="İşlemler" />
+               </columns>
+               <contextMenu>
+                  <ContextMenu>
+                     <items>
+                        <MenuItem onAction="#viewVetDetails" text="Detayları Görüntüle" />
+                        <MenuItem onAction="#editVet" text="Düzenle" />
+                        <SeparatorMenuItem />
+                        <MenuItem onAction="#scheduleAppointment" text="Randevu Planla" />
+                        <MenuItem onAction="#viewVetSchedule" text="Program Görüntüle" />
+                        <SeparatorMenuItem />
+                        <MenuItem onAction="#deleteVet" text="Sil" />
+                     </items>
+                  </ContextMenu>
+               </contextMenu>
+            </TableView>
+            
+            <HBox alignment="CENTER_LEFT" spacing="20.0" styleClass="table-footer">
+               <Label fx:id="selectedVetLabel" styleClass="selection-info" text="Seçili veteriner yok" />
+               <Region HBox.hgrow="ALWAYS" />
+               <HBox spacing="10.0" alignment="CENTER_RIGHT">
+                  <Button onAction="#viewVetDetails" styleClass="btn-info" text="👁️ Detay" />
+                  <Button onAction="#editVet" styleClass="btn-warning" text="✏️ Düzenle" />
+                  <Button onAction="#scheduleAppointment" styleClass="btn-success" text="📅 Randevu" />
+                  <Button onAction="#deleteVet" styleClass="btn-danger" text="🗑️ Sil" />
+               </HBox>
+            </HBox>
+         </VBox>
+      </Tab>
+      
+      <!-- Randevular -->
+      <Tab text="📅 Randevular" closable="false">
+         <VBox spacing="15.0">
+            <padding>
+               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+               <Label styleClass="section-title" text="📅 Veteriner Randevuları" />
+               <Region HBox.hgrow="ALWAYS" />
+               <DatePicker fx:id="appointmentDatePicker" promptText="Tarih seçin" />
+               <Button onAction="#addAppointment" styleClass="btn-primary" text="➕ Yeni Randevu" />
+            </HBox>
+            
+            <TableView fx:id="appointmentsTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="appointmentIdColumn" prefWidth="50.0" text="ID" />
+                  <TableColumn fx:id="appointmentDateColumn" prefWidth="120.0" text="Tarih" />
+                  <TableColumn fx:id="appointmentTimeColumn" prefWidth="100.0" text="Saat" />
+                  <TableColumn fx:id="animalNameColumn" prefWidth="120.0" text="Hayvan" />
+                  <TableColumn fx:id="vetNameColumn" prefWidth="150.0" text="Veteriner" />
+                  <TableColumn fx:id="treatmentTypeColumn" prefWidth="150.0" text="Tedavi Türü" />
+                  <TableColumn fx:id="appointmentStatusColumn" prefWidth="100.0" text="Durum" />
+                  <TableColumn fx:id="appointmentActionsColumn" prefWidth="120.0" text="İşlemler" />
+               </columns>
+            </TableView>
+         </VBox>
+      </Tab>
+      
+      <!-- Tedavi Kayıtları -->
+      <Tab text="📋 Tedavi Kayıtları" closable="false">
+         <VBox spacing="15.0">
+            <padding>
+               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+               <Label styleClass="section-title" text="📋 Tedavi Geçmişi" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Button onAction="#addTreatmentRecord" styleClass="btn-primary" text="➕ Tedavi Kaydı Ekle" />
+            </HBox>
+            
+            <TableView fx:id="treatmentsTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="treatmentIdColumn" prefWidth="50.0" text="ID" />
+                  <TableColumn fx:id="treatmentDateColumn" prefWidth="120.0" text="Tarih" />
+                  <TableColumn fx:id="treatmentAnimalColumn" prefWidth="120.0" text="Hayvan" />
+                  <TableColumn fx:id="treatmentVetColumn" prefWidth="150.0" text="Veteriner" />
+                  <TableColumn fx:id="diagnosisColumn" prefWidth="200.0" text="Tanı" />
+                  <TableColumn fx:id="treatmentColumn" prefWidth="200.0" text="Tedavi" />
+                  <TableColumn fx:id="medicationColumn" prefWidth="150.0" text="İlaç" />
+                  <TableColumn fx:id="treatmentActionsColumn" prefWidth="120.0" text="İşlemler" />
+               </columns>
+            </TableView>
+         </VBox>
+      </Tab>
+      
+      <!-- Aşı Takibi -->
+      <Tab text="💉 Aşı Takibi" closable="false">
+         <VBox spacing="15.0">
+            <padding>
+               <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            </padding>
+            
+            <HBox alignment="CENTER_LEFT" spacing="15.0">
+               <Label styleClass="section-title" text="💉 Aşı Programı ve Takibi" />
+               <Region HBox.hgrow="ALWAYS" />
+               <Button onAction="#addVaccination" styleClass="btn-primary" text="➕ Aşı Kaydı Ekle" />
+            </HBox>
+            
+            <TableView fx:id="vaccinationsTable" styleClass="data-table" VBox.vgrow="ALWAYS">
+               <columns>
+                  <TableColumn fx:id="vaccinationIdColumn" prefWidth="50.0" text="ID" />
+                  <TableColumn fx:id="vaccinationAnimalColumn" prefWidth="120.0" text="Hayvan" />
+                  <TableColumn fx:id="vaccineTypeColumn" prefWidth="150.0" text="Aşı Türü" />
+                  <TableColumn fx:id="vaccinationDateColumn" prefWidth="120.0" text="Aşı Tarihi" />
+                  <TableColumn fx:id="nextVaccinationColumn" prefWidth="120.0" text="Sonraki Aşı" />
+                  <TableColumn fx:id="vaccinationVetColumn" prefWidth="150.0" text="Veteriner" />
+                  <TableColumn fx:id="vaccinationNotesColumn" prefWidth="200.0" text="Notlar" />
+                  <TableColumn fx:id="vaccinationActionsColumn" prefWidth="120.0" text="İşlemler" />
+               </columns>
+            </TableView>
+         </VBox>
+      </Tab>
+      
+      <!-- İstatistikler -->
+      <Tab text="📊 İstatistikler" closable="false">
+         <ScrollPane>
+            <VBox spacing="20.0">
+               <padding>
+                  <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+               </padding>
+               
+               <!-- Özet Kartlar -->
+               <GridPane hgap="20.0" vgap="20.0" styleClass="stats-grid">
+                  <columnConstraints>
+                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                     <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" />
+                  </columnConstraints>
+                  
+                  <VBox alignment="CENTER" spacing="10.0" styleClass="stat-card, stat-card-blue" GridPane.columnIndex="0">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <Label styleClass="stat-icon" text="🩺" />
+                     <Label fx:id="totalVetsLabel" styleClass="stat-number" text="0" />
+                     <Label styleClass="stat-title" text="Toplam Veteriner" />
+                  </VBox>
+                  
+                  <VBox alignment="CENTER" spacing="10.0" styleClass="stat-card, stat-card-green" GridPane.columnIndex="1">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <Label styleClass="stat-icon" text="📅" />
+                     <Label fx:id="todayAppointmentsLabel" styleClass="stat-number" text="0" />
+                     <Label styleClass="stat-title" text="Bugünkü Randevu" />
+                  </VBox>
+                  
+                  <VBox alignment="CENTER" spacing="10.0" styleClass="stat-card, stat-card-orange" GridPane.columnIndex="2">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <Label styleClass="stat-icon" text="📋" />
+                     <Label fx:id="monthlyTreatmentsLabel" styleClass="stat-number" text="0" />
+                     <Label styleClass="stat-title" text="Aylık Tedavi" />
+                  </VBox>
+                  
+                  <VBox alignment="CENTER" spacing="10.0" styleClass="stat-card, stat-card-red" GridPane.columnIndex="3">
+                     <padding>
+                        <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+                     </padding>
+                     <Label styleClass="stat-icon" text="💉" />
+                     <Label fx:id="pendingVaccinationsLabel" styleClass="stat-number" text="0" />
+                     <Label styleClass="stat-title" text="Bekleyen Aşı" />
+                  </VBox>
+               </GridPane>
+            </VBox>
+         </ScrollPane>
+      </Tab>
+   </TabPane>
+</VBox>

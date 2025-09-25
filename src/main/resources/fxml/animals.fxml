@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns="http://javafx.com/javafx/11.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.hayvanbarinagi.ui.AnimalsController">
+   <padding>
+      <Insets bottom="20.0" left="20.0" right="20.0" top="20.0" />
+   </padding>
+   
+   <VBox spacing="20.0">
+      <HBox alignment="CENTER_LEFT" spacing="20.0">
+         <Label style="-fx-font-size: 24px; -fx-font-weight: bold; -fx-text-fill: #1976D2;" text="🐕 Hayvan Yönetimi" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Button onAction="#addAnimal" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 10 20; -fx-background-radius: 6;" text="➕ Yeni Hayvan Ekle" />
+      </HBox>
+      
+      <HBox spacing="15.0" alignment="CENTER_LEFT">
+         <Label text="🔍 Arama:" />
+         <TextField fx:id="searchField" promptText="Hayvan adı, türü..." prefWidth="250.0" />
+         <Button onAction="#searchAnimals" style="-fx-background-color: #757575; -fx-text-fill: white; -fx-padding: 8 16; -fx-background-radius: 4;" text="Ara" />
+         <Button onAction="#clearFilters" style="-fx-background-color: transparent; -fx-text-fill: #2196F3; -fx-border-color: #2196F3; -fx-border-width: 1; -fx-padding: 8 16; -fx-background-radius: 4;" text="Temizle" />
+      </HBox>
+   </VBox>
+   
+   <VBox spacing="10.0" VBox.vgrow="ALWAYS">
+      <HBox alignment="CENTER_LEFT" spacing="10.0">
+         <Label fx:id="animalCountLabel" text="Toplam: 0 hayvan" />
+         <Region HBox.hgrow="ALWAYS" />
+         <Button onAction="#exportAnimals" style="-fx-background-color: transparent; -fx-text-fill: #2196F3; -fx-border-color: #2196F3; -fx-border-width: 1; -fx-padding: 8 16; -fx-background-radius: 4;" text="📊 Dışa Aktar" />
+         <Button onAction="#refreshTable" style="-fx-background-color: transparent; -fx-text-fill: #2196F3; -fx-border-color: #2196F3; -fx-border-width: 1; -fx-padding: 8 16; -fx-background-radius: 4;" text="🔄 Yenile" />
+      </HBox>
+      
+      <TableView fx:id="animalsTable" VBox.vgrow="ALWAYS">
+         <columns>
+            <TableColumn fx:id="idColumn" prefWidth="50.0" text="ID" />
+            <TableColumn fx:id="nameColumn" prefWidth="120.0" text="Ad" />
+            <TableColumn fx:id="typeColumn" prefWidth="80.0" text="Tür" />
+            <TableColumn fx:id="breedColumn" prefWidth="120.0" text="Cins" />
+            <TableColumn fx:id="ageColumn" prefWidth="60.0" text="Yaş" />
+            <TableColumn fx:id="genderColumn" prefWidth="80.0" text="Cinsiyet" />
+            <TableColumn fx:id="colorColumn" prefWidth="100.0" text="Renk" />
+            <TableColumn fx:id="weightColumn" prefWidth="80.0" text="Kilo" />
+            <TableColumn fx:id="healthColumn" prefWidth="120.0" text="Sağlık" />
+            <TableColumn fx:id="arrivalDateColumn" prefWidth="120.0" text="Geliş Tarihi" />
+            <TableColumn fx:id="statusColumn" prefWidth="100.0" text="Durum" />
+         </columns>
+      </TableView>
+   </VBox>
+   
+   <HBox alignment="CENTER_LEFT" spacing="20.0">
+      <Label fx:id="selectedAnimalLabel" text="Seçili hayvan yok" />
+      <Region HBox.hgrow="ALWAYS" />
+      <HBox spacing="10.0" alignment="CENTER_RIGHT">
+         <Button onAction="#viewAnimalDetails" style="-fx-background-color: #2196F3; -fx-text-fill: white; -fx-padding: 8 16; -fx-background-radius: 4;" text="👁️ Detay" />
+         <Button onAction="#editAnimal" style="-fx-background-color: #FF9800; -fx-text-fill: white; -fx-padding: 8 16; -fx-background-radius: 4;" text="✏️ Düzenle" />
+         <Button onAction="#adoptAnimal" style="-fx-background-color: #4CAF50; -fx-text-fill: white; -fx-padding: 8 16; -fx-background-radius: 4;" text="❤️ Sahiplendir" />
+         <Button onAction="#deleteAnimal" style="-fx-background-color: #F44336; -fx-text-fill: white; -fx-padding: 8 16; -fx-background-radius: 4;" text="🗑️ Sil" />
+      </HBox>
+   </HBox>
+</VBox>
